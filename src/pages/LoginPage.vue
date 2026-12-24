@@ -24,7 +24,8 @@ async function handleSubmit() {
 
 <template>
 <main class="page login"><h1>Вход в систему</h1>
-  <form @submit.prevent="handleSubmit">
+  <p v-if="route.query.expired" role="alert" class="error">Сессия истекла. Войдите повторно.</p>
+   <form @submit.prevent="handleSubmit">
     <div class="field"><label for="username">Логин</label><input id="username" v-model="form.username" autocomplete="username" required /></div>
     <div class="field"><label for="password">Пароль</label><input id="password" v-model="form.password" type="password" autocomplete="current-password" required /></div>
     <p class="hint">Демо-учётные записи: admin / admin123, user / user123.</p>
